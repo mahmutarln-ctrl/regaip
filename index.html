@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regaip Kandili Tesbihatı</title>
+<meta name="claude:search" content="Regaip Kandili için hazırlanmış pudra pembesi bir tesbihat sayacı. İnşirah ve Duha surelerini, Ya Fettah, Ya Rezzak ve Ya Nur zikirlerini sırayla sayar. Gül rengi tesbih taneleri, sekiz köşeli İslami yıldız motifi ve en üstte Arapça Allah yazısı; dijital tesbih ya da zikirmatik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: yumuşak, huzurlu, kandil gecesi
+   IDEA: gül taneli bir tesbih ve sekiz köşeli yıldız (hatem) motifi
+   PICTURE: 33 gül tanesinden halka, ortasında soluk sekiz köşeli yıldız ve büyük sayı
+   COLOUR and TYPE: pudra pembesi zemin, gül kurusu vurgu, koyu gül yazı; Amiri Arapça ve başlık, Nunito metin
+   LAYOUT: tek sütun; Allah yazısı, başlık, yıldız adımlar, zikir, halka, düğmeler */
+:root{color-scheme:light dark;--bg:light-dark(#fbeef0,#2a1720);--card:light-dark(#fff7f8,#3a2130);--ink:light-dark(#5a2434,#f8e4ea);--mut:light-dark(#9a6575,#d4a9b6);--rose:light-dark(#c2577a,#ee9ab4);--rose2:light-dark(#f2c6d2,#6b3a4d);--line:light-dark(rgba(90,36,52,.14),rgba(248,228,234,.16));--ok:light-dark(#3f8a63,#8fd6ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:20px max(4vw,16px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{text-align:center}
+.allah{font:700 clamp(64px,20vw,96px)/1.1 Amiri,serif;color:var(--rose);margin:0}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--rose);margin:2px 0 10px}
+.orn i{flex:1;max-width:90px;height:1px;background:var(--rose2)}
+h1{font:700 30px/1.15 Amiri,serif;margin:0;text-wrap:balance}
+.sub{color:var(--mut);font-size:15px;margin:4px 0 0}
+</style>
+<header class="top">
+<p class="allah" lang="ar" dir="rtl">الله</p>
+<div class="orn" aria-hidden="true"><i></i><svg width="18" height="18" viewBox="0 0 40 40"><polygon class="star8" fill="currentColor"/></svg><i></i></div>
+<h1>Regaip Kandili Tesbihatı</h1>
+<p class="sub">Dilekleriniz ve niyetleriniz için</p>
+</header>
+
+<style>
+.steps{display:flex;gap:6px;justify-content:center;margin:20px 0 0;flex-wrap:wrap}
+.st{width:46px;height:46px;border:0;background:none;padding:0;position:relative}
+.st svg{position:absolute;inset:0;width:100%;height:100%}
+.st polygon{fill:var(--card);stroke:var(--rose2);stroke-width:1.5}
+.st span{position:relative;font-weight:800;font-size:14px;color:var(--mut)}
+.st.on polygon{stroke:var(--rose);stroke-width:2.2}.st.on span{color:var(--rose)}
+.st.ok polygon{fill:var(--rose);stroke:var(--rose)}.st.ok span{color:var(--bg)}
+</style>
+<nav class="steps" id="steps" aria-label="Zikirler"></nav>
+
+<style>
+.zk{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-align:center}
+.lbl{font-size:13px;color:var(--mut);margin:0}
+.ar{font:700 34px/1.4 Amiri,serif;color:var(--rose);margin:4px 0 0}
+.zt{font-weight:800;font-size:21px;line-height:1.3;margin:2px 0 4px}
+.nt{font-size:15px;color:var(--mut);margin:0}
+details{margin-top:10px;text-align:left}
+summary{cursor:pointer;color:var(--rose);font-weight:600;font-size:14px;min-height:32px;text-align:center}
+.okuma{font-size:15px;line-height:1.75;margin:8px 0 0}
+</style>
+<section class="zk">
+<p class="lbl" id="lbl"></p>
+<p class="ar" id="ar" lang="ar" dir="rtl"></p>
+<p class="zt" id="zt"></p>
+<p class="nt" id="nt"></p>
+<details id="det"><summary>Sureyi oku</summary><p class="okuma" id="ok"></p></details>
+</section>
+
+<style>
+.tap{display:block;width:min(100%,360px);aspect-ratio:1;margin:18px auto 0;border:0;background:none;padding:0;position:relative;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tap svg{position:absolute;inset:0;width:100%;height:100%}
+.bg8{fill:var(--card);stroke:var(--rose2);stroke-width:.8}
+.in8{fill:none;stroke:var(--rose2);stroke-width:.6}
+.b{fill:var(--card);stroke:var(--rose2);stroke-width:1;transition:fill .15s}
+.b.l{fill:var(--rose);stroke:var(--rose)}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num{font-weight:800;font-size:clamp(54px,17vw,80px);line-height:1;color:var(--ink)}
+.of{color:var(--mut);font-size:16px;margin-top:2px}
+.hint{color:var(--mut);font-size:13px;margin-top:8px}
+.tap:active .num{transform:scale(.95)}
+.pulse{animation:p .35s ease}
+@keyframes p{50%{transform:scale(1.03)}}
+</style>
+<button class="tap" id="tap" aria-label="Saymak için dokun">
+<svg viewBox="0 0 200 200" id="ring" aria-hidden="true"></svg>
+<span class="c"><span class="num" id="num">0</span><span class="of" id="of"></span><span class="hint">Dokun ve say</span></span>
+</button>
+
+<style>
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.row button{min-height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.done{display:none;margin-top:18px;padding:18px;border-radius:18px;background:var(--rose);color:var(--bg);text-align:center}
+.done b{display:block;font:700 24px/1.3 Amiri,serif}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.foot button{background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;font-size:14px}
+.cf{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.cf .y{border-color:var(--rose);color:var(--rose)}
+</style>
+<div class="row">
+<button id="prev">Önceki</button>
+<button id="undo">Geri al</button>
+<button id="next">Sonraki</button>
+</div>
+<div class="done" id="done"><b>Hayırlı kandiller</b>Tesbihatın tamamlandı. Dualarınız kabul olsun.</div>
+<div class="foot">
+<span id="sv">Sayın bu cihazda kaydedilir.</span>
+<button id="rst">Baştan başla</button>
+<span class="cf" id="cf">Tüm sayılar sıfırlansın mı? <button class="y" id="yes">Evet</button><button id="no">Vazgeç</button></span>
+</div>
+
+</div>
+<script>
+{
+const S=[
+{ar:"سورة الشرح",z:"İnşirah Suresi",n:"11 defa okunur.",t:11,o:"Elem neşrah leke sadrek. Ve veda'nâ anke vizrek. Ellezî enkada zahrek. Ve rafa'nâ leke zikrek. Fe inne meal usri yüsrâ. İnne meal usri yüsrâ. Fe izâ ferağte fensab. Ve ilâ rabbike fergab."},
+{ar:"سورة الضحى",z:"Duha Suresi",n:"11 defa okunur.",t:11,o:"Ved-duhâ. Vel-leyli izâ secâ. Mâ veddeake rabbüke ve mâ kalâ. Ve lel-âhiratü hayrun leke minel-ûlâ. Ve le sevfe yu'tîke rabbüke fe terdâ. E lem yecidke yetîmen fe âvâ. Ve vecedeke dâllen fe hedâ. Ve vecedeke âilen fe ağnâ. Fe emmel-yetîme fe lâ takher. Ve emmes-sâile fe lâ tenher. Ve emmâ bi ni'meti rabbike fe haddis."},
+{ar:"يَا فَتَّاحُ",z:"Yâ Fettâh",n:"Hayır kapılarını açan. 100 defa.",t:100},
+{ar:"يَا رَزَّاقُ",z:"Yâ Rezzâk",n:"Rızkı veren. 100 defa.",t:100},
+{ar:"يَا نُورُ",z:"Yâ Nûr",n:"Nurlandıran, aydınlatan. 100 defa.",t:100}];
+const K="regaip-tesbihat-v1",$=id=>document.getElementById(id);
+let i=0,c=S.map(()=>0);
+try{const d=JSON.parse(localStorage.getItem(K)||"null");if(d&&Array.isArray(d.c)&&d.c.length===S.length){c=d.c.map(n=>Math.max(0,Math.round(+n)||0));i=Math.min(S.length-1,Math.max(0,Math.round(+d.i)||0))}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify({i,c}))}catch(e){$("sv").textContent="Bu tarayıcı sayıyı kaydedemiyor."}}
+function star(cx,cy,R){const r=R*0.7654,p=[];for(let k=0;k<16;k++){const a=k*Math.PI/8-Math.PI/2,q=k%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(2)+","+(cy+q*Math.sin(a)).toFixed(2))}return p.join(" ")}
+document.querySelectorAll(".star8").forEach(p=>p.setAttribute("points",star(20,20,19)));
+const N=33,RR=86;let g=`<polygon class="bg8" points="${star(100,100,74)}"/><polygon class="in8" points="${star(100,100,64)}"/><circle class="in8" cx="100" cy="100" r="50"/>`;
+for(let k=0;k<N;k++){const a=k/N*2*Math.PI-Math.PI/2;g+=`<circle class="b" cx="${(100+RR*Math.cos(a)).toFixed(2)}" cy="${(100+RR*Math.sin(a)).toFixed(2)}" r="6.2"/>`}
+$("ring").innerHTML=g;const beads=[...$("ring").querySelectorAll(".b")];
+const sp=star(20,20,19);
+function draw(){
+const s=S[i],n=c[i];
+$("steps").innerHTML=S.map((x,k)=>`<button class="st ${c[k]>=x.t?'ok':k===i?'on':''}" data-k="${k}" aria-label="${k+1}. zikir"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="${sp}"/></svg><span>${k+1}</span></button>`).join("");
+$("lbl").textContent=`${i+1}. zikir / ${S.length}`;$("ar").textContent=s.ar;$("zt").textContent=s.z;$("nt").textContent=s.n;
+$("det").style.display=s.o?"block":"none";$("ok").textContent=s.o||"";
+$("num").textContent=n;$("of").textContent=`/ ${s.t}`;
+const lit=n>=s.t?N:Math.round(n/s.t*N);beads.forEach((b,k)=>b.classList.toggle("l",k<lit));
+$("done").style.display=S.every((x,k)=>c[k]>=x.t)?"block":"none";
+}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+$("tap").addEventListener("click",()=>{const s=S[i];if(c[i]>=s.t)return;c[i]++;save();
+const nm=$("num");nm.classList.remove("pulse");void nm.offsetWidth;nm.classList.add("pulse");
+if(c[i]>=s.t){buzz([200,100,200]);draw();if(i<S.length-1)setTimeout(()=>{i++;save();draw()},900);return}
+buzz(c[i]%10===0?60:15);draw()});
+$("steps").addEventListener("click",e=>{const b=e.target.closest(".st");if(b){i=+b.dataset.k;save();draw()}});
+$("undo").addEventListener("click",()=>{if(c[i]>0)c[i]--;save();draw()});
+$("prev").addEventListener("click",()=>{if(i>0)i--;save();draw()});
+$("next").addEventListener("click",()=>{if(i<S.length-1)i++;save();draw()});
+$("rst").addEventListener("click",()=>{$("rst").style.display="none";$("cf").style.display="flex"});
+$("no").addEventListener("click",()=>{$("cf").style.display="none";$("rst").style.display=""});
+$("yes").addEventListener("click",()=>{c=S.map(()=>0);i=0;save();draw();$("cf").style.display="none";$("rst").style.display=""});
+draw();
+}
+</script>
+</body>
+</html>
